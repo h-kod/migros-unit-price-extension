@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="280" viewBox="0 0 440 280">
+<rect width="440" height="280" rx="0" fill="#087a34"/>
+<circle cx="368" cy="42" r="84" fill="#10b981" opacity=".35"/>
+<text x="28" y="58" font-family="Arial" font-size="28" font-weight="900" fill="white">Migros Birim Fiyat</text>
+<text x="28" y="91" font-family="Arial" font-size="28" font-weight="900" fill="white">Sıralayıcı</text>
+<rect x="28" y="124" width="196" height="82" rx="14" fill="#f0fdf4" stroke="#86efac"/>
+<text x="45" y="151" font-family="Arial" font-size="13" font-weight="900" fill="#16803f">İNDİRİM SONRASI</text>
+<text x="45" y="184" font-family="Arial" font-size="26" font-weight="900" fill="#047130">31,11 TL/L</text>
+<rect x="248" y="129" width="150" height="46" rx="23" fill="white"/>
+<text x="323" y="159" text-anchor="middle" font-family="Arial" font-size="17" font-weight="900" fill="#087a34">Ucuzdan sırala</text>
+<text x="28" y="242" font-family="Arial" font-size="18" font-weight="700" fill="#dcfce7">Sepette, Money, 3 al 2 öde destekli</text>
+</svg>

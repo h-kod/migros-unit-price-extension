@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="560" viewBox="0 0 1400 560">
+<rect width="1400" height="560" fill="#f8faf9"/>
+<rect x="0" y="0" width="1400" height="560" fill="#087a34"/>
+<circle cx="1170" cy="80" r="260" fill="#10b981" opacity=".25"/>
+<text x="80" y="125" font-family="Arial" font-size="58" font-weight="900" fill="white">Migros’ta gerçek birim fiyatı gör</text>
+<text x="82" y="178" font-family="Arial" font-size="28" font-weight="700" fill="#dcfce7">Kampanya, sepette fiyat ve paket miktarına göre TL/Kg, TL/Litre, TL/Adet hesapla.</text>
+<g transform="translate(82 250)">
+  <rect width="270" height="170" rx="22" fill="white" opacity=".98"/>
+  <text x="28" y="52" font-family="Arial" font-size="21" font-weight="900" fill="#111827">Coca-Cola 1,5 L</text>
+  <text x="28" y="89" font-family="Arial" font-size="30" font-weight="900" fill="#111827">70,00 TL</text>
+  <rect x="28" y="106" width="118" height="34" rx="9" fill="#fde68a"/>
+  <text x="41" y="130" font-family="Arial" font-size="17" font-weight="900" fill="#111827">3 AL 2 ÖDE</text>
+</g>
+<path d="M390 335h135" stroke="white" stroke-width="8" stroke-linecap="round"/><path d="M505 310l35 25-35 25" fill="none" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(585 250)">
+  <rect width="315" height="170" rx="22" fill="#f0fdf4" stroke="#86efac" stroke-width="3"/>
+  <text x="32" y="52" font-family="Arial" font-size="20" font-weight="900" fill="#16803f">İNDİRİM SONRASI</text>
+  <text x="32" y="97" font-family="Arial" font-size="42" font-weight="900" fill="#047130">31,11 TL/Litre</text>
+  <text x="32" y="135" font-family="Arial" font-size="20" font-weight="800" fill="#52715d">3 al 2 öde hesaba katıldı</text>
+</g>
+<g transform="translate(980 268)">
+  <rect width="300" height="82" rx="41" fill="white"/>
+  <text x="150" y="53" text-anchor="middle" font-family="Arial" font-size="28" font-weight="900" fill="#087a34">Ucuzdan pahalıya sırala</text>
+</g>
+</svg>

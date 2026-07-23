@@ -1,3 +1,5 @@
+![Ekran görüntüsü](./screenshot.png)
+
 # Migros Birim Fiyat Sıralayıcı
 
 Migros ürün liste ve kategori sayfalarında ürünlerin indirim sonrası tahmini birim fiyatını hesaplayan ve ürünleri birim fiyata göre sıralayan Chrome uzantısı.

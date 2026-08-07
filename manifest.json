@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Migros Birim Fiyat Sıralayıcı",
   "version": "1.1.0",
-  "description": "Migros'ta ürün gösterilen her sayfada indirim sonrası birim fiyatı otomatik hesaplar, sayfaya gömülü olarak gösterir ve ürünleri birim fiyata göre sıralar.",
+  "description": "Migros'ta ürünlerin indirim sonrası birim fiyatını hesaplar, sayfaya gömülü gösterir ve birim fiyata göre sıralar.",
   "permissions": [],
   "content_scripts": [
     {

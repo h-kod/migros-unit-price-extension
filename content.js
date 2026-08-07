@@ -9,6 +9,9 @@
   const BADGE_CLASS = 'mup-unit-price-badge';
   const SORT_BUTTON_ID = 'mup-unit-price-sort-button';
   const SORT_BUTTON_CLASS = 'mup-unit-price-sort-button';
+  const SORT_WRAPPER_CLASS = 'mup-unit-price-sort-wrapper';
+  const FLOATING_CLASS = 'mup-floating';
+  const TOOLBAR_CLASS = 'mup-toolbar-inline';
   const CARD_DONE_ATTR = 'data-mup-unit-last';
   const CARD_VALUE_ATTR = 'data-mup-unit-value';
 
@@ -16,19 +19,12 @@
   let observer = null;
   let timer = null;
 
-  function isListingPage() {
-    const path = location.pathname;
-    return /-c-\d+/i.test(path) || /\/search/i.test(path) || /\/arama/i.test(path);
-  }
-
-  if (!isListingPage()) return;
-
   function removeExtensionDom() {
-    document.querySelectorAll(`.${BADGE_CLASS}, #${SORT_BUTTON_ID}, .${SORT_BUTTON_CLASS}`).forEach(el => el.remove());
+    document.querySelectorAll(`.${BADGE_CLASS}, #${SORT_BUTTON_ID}, .${SORT_BUTTON_CLASS}, .${SORT_WRAPPER_CLASS}`).forEach(el => el.remove());
   }
 
   function removeOldButtons() {
-    document.querySelectorAll(`#${SORT_BUTTON_ID}, .${SORT_BUTTON_CLASS}`).forEach(button => button.remove());
+    document.querySelectorAll(`#${SORT_BUTTON_ID}, .${SORT_BUTTON_CLASS}, .${SORT_WRAPPER_CLASS}`).forEach(el => el.remove());
   }
 
   window.__migrosUnitPriceExtensionCleanup = function () {
@@ -78,20 +74,33 @@
       font-weight: 600;
       margin-top: 2px;
     }
+    .${SORT_WRAPPER_CLASS} {
+      display: flex;
+      justify-content: flex-end;
+      width: 100%;
+      margin: 6px 0 12px;
+    }
     #${SORT_BUTTON_ID}, .${SORT_BUTTON_CLASS} {
-      position: fixed;
-      right: 18px;
-      top: 118px;
-      z-index: 2147483647;
       background: #087a34;
       color: white;
       border: 0;
       border-radius: 999px;
-      padding: 10px 15px;
+      padding: 8px 14px;
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0,0,0,.15);
+    }
+    #${SORT_BUTTON_ID}.${FLOATING_CLASS}, .${SORT_BUTTON_CLASS}.${FLOATING_CLASS} {
+      position: fixed;
+      right: 18px;
+      top: 118px;
+      z-index: 2147483647;
       box-shadow: 0 5px 18px rgba(0,0,0,.22);
+    }
+    #${SORT_BUTTON_ID}.${TOOLBAR_CLASS}, .${SORT_BUTTON_CLASS}.${TOOLBAR_CLASS} {
+      margin-left: 10px;
+      vertical-align: middle;
     }
     #${SORT_BUTTON_ID}:hover, .${SORT_BUTTON_CLASS}:hover { background: #06662b; }
     #${SORT_BUTTON_ID}.active, .${SORT_BUTTON_CLASS}.active { background: #005f29; }
@@ -340,8 +349,13 @@
     badge.innerHTML = html;
     card.setAttribute(CARD_DONE_ATTR, signature);
 
-    const parent = result.targetElement?.parentElement || card.querySelector('.bottom-row') || card.querySelector('.product-info') || card;
-    parent.appendChild(badge);
+    const priceContainer = card.querySelector('.price-container');
+    if (priceContainer) {
+      priceContainer.insertAdjacentElement('afterend', badge);
+    } else {
+      const parent = result.targetElement?.parentElement || card.querySelector('.bottom-row') || card.querySelector('.product-info') || card;
+      parent.appendChild(badge);
+    }
   }
 
   function processCard(card) {
@@ -357,9 +371,9 @@
   }
 
   function processAllCards() {
-    let count = 0;
-    getAllProductCards().forEach(card => { if (processCard(card)) count++; });
-    return count;
+    const cards = getAllProductCards();
+    cards.forEach(card => processCard(card));
+    return cards.length;
   }
 
   function getSortableValue(card) {
@@ -439,6 +453,15 @@
 
   function toggleSort() { sortActive ? clearSort() : applySort(); }
 
+  function findAnchorContainer() {
+    const card = getAllProductCards()[0];
+    const grid = card?.closest?.('.product-cards') || document.querySelector('.product-cards');
+    if (grid?.parentElement) return grid;
+    const listContent = document.querySelector('sm-product-list-content');
+    if (listContent?.parentElement) return listContent;
+    return null;
+  }
+
   function createSortButton() {
     removeOldButtons();
     const button = document.createElement('button');
@@ -447,32 +470,61 @@
     button.type = 'button';
     button.textContent = sortActive ? 'Sıralandı' : 'Birim fiyata göre sırala';
     button.addEventListener('click', toggleSort);
-    document.body.appendChild(button);
+
+    const toolbar = document.querySelector('sm-filter-sort-control-bar');
+    if (toolbar) {
+      button.classList.add(TOOLBAR_CLASS);
+      toolbar.appendChild(button);
+      return;
+    }
+
+    const anchor = findAnchorContainer();
+    if (anchor) {
+      const wrapper = document.createElement('div');
+      wrapper.className = SORT_WRAPPER_CLASS;
+      wrapper.appendChild(button);
+      anchor.parentElement.insertBefore(wrapper, anchor);
+    } else {
+      button.classList.add(FLOATING_CLASS);
+      document.body.appendChild(button);
+    }
+  }
+
+  function updateButtonVisibility(hasCards) {
+    if (hasCards) {
+      if (!document.getElementById(SORT_BUTTON_ID)) createSortButton();
+    } else if (document.getElementById(SORT_BUTTON_ID)) {
+      removeOldButtons();
+      sortActive = false;
+    }
   }
 
   function scheduleProcess() {
     clearTimeout(timer);
     timer = setTimeout(() => {
-      processAllCards();
-      if (!document.getElementById(SORT_BUTTON_ID)) createSortButton();
+      const cardCount = processAllCards();
+      updateButtonVisibility(cardCount > 0);
       if (sortActive) applySort();
     }, 500);
+  }
+
+  function isOwnElement(node) {
+    if (!(node instanceof Element)) return true;
+    return node.classList.contains(BADGE_CLASS) ||
+      node.id === SORT_BUTTON_ID ||
+      node.classList.contains(SORT_BUTTON_CLASS) ||
+      node.classList.contains(SORT_WRAPPER_CLASS) ||
+      !!node.closest?.(`.${BADGE_CLASS}, .${SORT_WRAPPER_CLASS}`);
   }
 
   observer = new MutationObserver(mutations => {
     const onlyOwnChanges = mutations.every(mutation => {
       const target = mutation.target;
-      if (target && target.closest && target.closest(`.${BADGE_CLASS}`)) return true;
+      if (target && target.closest && target.closest(`.${BADGE_CLASS}, .${SORT_WRAPPER_CLASS}`)) return true;
       if (target && (target.id === SORT_BUTTON_ID || target.classList?.contains(SORT_BUTTON_CLASS))) return true;
 
-      const added = [...mutation.addedNodes].every(node => {
-        if (!(node instanceof Element)) return true;
-        return node.classList.contains(BADGE_CLASS) || node.id === SORT_BUTTON_ID || node.classList.contains(SORT_BUTTON_CLASS) || !!node.closest?.(`.${BADGE_CLASS}`);
-      });
-      const removed = [...mutation.removedNodes].every(node => {
-        if (!(node instanceof Element)) return true;
-        return node.classList.contains(BADGE_CLASS) || node.id === SORT_BUTTON_ID || node.classList.contains(SORT_BUTTON_CLASS) || !!node.closest?.(`.${BADGE_CLASS}`);
-      });
+      const added = [...mutation.addedNodes].every(isOwnElement);
+      const removed = [...mutation.removedNodes].every(isOwnElement);
       return added && removed;
     });
     if (onlyOwnChanges) return;
@@ -481,8 +533,8 @@
 
   observer.observe(document.body, { childList: true, subtree: true, characterData: true });
 
-  processAllCards();
-  createSortButton();
+  const initialCardCount = processAllCards();
+  updateButtonVisibility(initialCardCount > 0);
 
   window.addEventListener('load', scheduleProcess);
   window.addEventListener('popstate', scheduleProcess);

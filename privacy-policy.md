@@ -1,8 +1,8 @@
 # Migros Birim Fiyat Sıralayıcı Gizlilik Politikası
 
-Son güncelleme: 7 Temmuz 2026
+Son güncelleme: 7 Ağustos 2026
 
-Migros Birim Fiyat Sıralayıcı, Migros ürün liste ve kategori sayfalarında ürünlerin indirim sonrası tahmini birim fiyatını hesaplayıp gösteren bir Chrome uzantısıdır.
+Migros Birim Fiyat Sıralayıcı, Migros'ta ürün gösterilen sayfalarda ürünlerin indirim sonrası tahmini birim fiyatını hesaplayıp gösteren bir Chrome uzantısıdır.
 
 ## Toplanan veriler
 
@@ -26,7 +26,7 @@ Uzantı şunları kullanmaz:
 
 ## İzinler
 
-Uzantı yalnızca Migros ürün liste, kategori ve arama sayfalarında çalışır. Bu erişim, sayfada görünen ürün bilgilerini yerel olarak okuyup birim fiyat hesaplaması yapmak için gereklidir.
+Uzantı, migros.com.tr alan adındaki sayfalarda çalışır; ancak sayfada gerçek ürün kartı (fiyat bilgisi) tespit edilmediği sürece görünür herhangi bir işlem yapmaz. Bu erişim, sayfada görünen ürün bilgilerini yerel olarak okuyup birim fiyat hesaplaması yapmak için gereklidir.
 
 ## Kişisel bilgiler
 

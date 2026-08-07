@@ -2,7 +2,7 @@
 
 # Migros Birim Fiyat Sıralayıcı
 
-Migros ürün liste ve kategori sayfalarında ürünlerin indirim sonrası tahmini birim fiyatını hesaplayan ve ürünleri birim fiyata göre sıralayan Chrome uzantısı.
+Migros'ta ürün gösterilen her sayfada ürünlerin indirim sonrası tahmini birim fiyatını hesaplayan ve ürünleri birim fiyata göre sıralayan Chrome uzantısı.
 
 ## Özellikler
 
@@ -12,6 +12,9 @@ Migros ürün liste ve kategori sayfalarında ürünlerin indirim sonrası tahmi
 - `500 G`, `250 G`, `1 L`, `1,5 L`, `6x200 ml`, `4x1 L` gibi paket miktarlarını algılama
 - Kg ile satılan açık ürünleri hesaplama
 - Ürünleri hesaplanan birim fiyata göre ucuzdan pahalıya sıralama
+- Kategori, arama ve kampanya sayfaları dahil migros.com.tr üzerindeki her sayfada otomatik çalışır — belirli bir URL yapısı yerine sayfada gerçekten ürün kartı bulunup bulunmadığına bakar
+- Birim fiyat etiketi, ürün fiyatının hemen altına sayfa tasarımına gömülü şekilde eklenir
+- "Birim fiyata göre sırala" butonu, sitenin kendi sıralama/filtre çubuğuna entegre şekilde görünür
 
 ## Kurulum
 

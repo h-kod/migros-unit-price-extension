@@ -1,15 +1,13 @@
 {
   "manifest_version": 3,
   "name": "Migros Birim Fiyat Sıralayıcı",
-  "version": "1.0.0",
-  "description": "Migros ürün liste sayfalarında indirim sonrası birim fiyat hesaplar ve ürünleri birim fiyata göre sıralar.",
+  "version": "1.1.0",
+  "description": "Migros'ta ürün gösterilen her sayfada indirim sonrası birim fiyatı otomatik hesaplar, sayfaya gömülü olarak gösterir ve ürünleri birim fiyata göre sıralar.",
   "permissions": [],
   "content_scripts": [
     {
       "matches": [
-        "https://www.migros.com.tr/*-c-*",
-        "https://www.migros.com.tr/search*",
-        "https://www.migros.com.tr/arama*"
+        "https://www.migros.com.tr/*"
       ],
       "js": ["content.js"],
       "run_at": "document_idle"
